@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseChat — Real-Time Messaging</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Rooms and online users">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">💬</span>
+          <div>
+            <h1>PulseChat</h1>
+            <div class="conn-pill" id="connStatus" aria-live="polite">
+              <span class="status-dot"></span>
+              <span id="connLabel">Connecting…</span>
+            </div>
+          </div>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          ☀️
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-row">
+          <h2>Rooms</h2>
+          <button id="newRoomBtn" class="ghost-btn" type="button" aria-label="Create a new room">+ New</button>
+        </div>
+        <input id="roomFilter" class="search-input" type="search" placeholder="Filter rooms…" aria-label="Filter rooms" />
+        <ul id="roomList" class="room-list" role="list"></ul>
+      </div>
+
+      <div class="sidebar-section sidebar-users">
+        <div class="section-row">
+          <h2>Online <span id="onlineCount" class="badge">0</span></h2>
+        </div>
+        <ul id="userList" class="user-list" role="list"></ul>
+      </div>
+
+      <footer class="profile-bar">
+        <button id="editProfileBtn" class="profile-btn" type="button" aria-label="Edit your display name and avatar color">
+          <span id="myAvatar" class="avatar" aria-hidden="true">G</span>
+          <span class="profile-meta">
+            <strong id="myUsername">Guest</strong>
+            <small>Click to change profile</small>
+          </span>
+        </button>
+      </footer>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Open rooms sidebar">☰</button>
+          <div>
+            <h2 id="activeRoomTitle">#general</h2>
+            <p id="activeRoomTopic" class="room-topic">General hangout and live conversations</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <input id="msgSearch" class="search-input header-search" type="search" placeholder="Search messages…" aria-label="Search messages in current room" />
+        </div>
+      </header>
+
+      <section id="messageList" class="message-list" role="log" aria-live="polite" aria-label="Chat messages" tabindex="0">
+        <div class="empty-state" id="emptyState">
+          <p>No messages yet in this room. Say hello or try <code>/help</code>!</p>
+        </div>
+      </section>
+
+      <div id="typingBar" class="typing-bar" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+        <div id="replyBanner" class="reply-banner" hidden>
+          <div class="reply-preview">
+            <span class="reply-label">Replying to <strong id="replySender"></strong>:</span>
+            <span id="replyText" class="reply-snippet"></span>
+          </div>
+          <button id="cancelReplyBtn" class="icon-btn" type="button" aria-label="Cancel reply">✕</button>
+        </div>
+
+        <form id="composerForm" class="composer-form">
+          <div class="emoji-anchor">
+            <button id="emojiPickerBtn" class="icon-btn" type="button" aria-label="Insert emoji" aria-expanded="false">😊</button>
+            <div id="emojiPopover" class="emoji-popover" role="menu" hidden></div>
+          </div>
+          <label for="messageInput" class="sr-only">Message</label>
+          <textarea
+            id="messageInput"
+            rows="1"
+            maxlength="4000"
+            placeholder="Message #general (Enter to send, Shift+Enter for newline, /help for commands)"
+          ></textarea>
+          <button id="sendBtn" class="send-btn" type="submit">Send</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Profile Modal -->
+  <dialog id="profileDialog" class="modal" aria-labelledby="profileDialogTitle">
+    <form id="profileForm" method="dialog" class="modal-card">
+      <h3 id="profileDialogTitle">Your Chat Profile</h3>
+      <label class="field">
+        <span>Display Name</span>
+        <input id="profileNameInput" type="text" maxlength="32" required placeholder="e.g. Alex" />
+      </label>
+      <div class="field">
+        <span>Avatar Color</span>
+        <div id="colorSwatches" class="swatches" role="radiogroup" aria-label="Avatar color"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelProfileBtn" class="ghost-btn" type="button">Cancel</button>
+        <button class="send-btn" type="submit">Save &amp; Join</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- New Room Modal -->
+  <dialog id="roomDialog" class="modal" aria-labelledby="roomDialogTitle">
+    <form id="roomForm" method="dialog" class="modal-card">
+      <h3 id="roomDialogTitle">Create a Room</h3>
+      <label class="field">
+        <span>Room Name</span>
+        <input id="roomNameInput" type="text" maxlength="32" required placeholder="e.g. design-crit" pattern="[A-Za-z0-9_-]+" />
+      </label>
+      <label class="field">
+        <span>Topic (optional)</span>
+        <input id="roomTopicInput" type="text" maxlength="140" placeholder="What is this room about?" />
+      </label>
+      <div class="modal-actions">
+        <button id="cancelRoomBtn" class="ghost-btn" type="button">Cancel</button>
+        <button class="send-btn" type="submit">Create Room</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
